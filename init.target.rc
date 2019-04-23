@@ -306,5 +306,5 @@ service smcinvoked /system/bin/smcinvoked
     group system
 
 #Start EMAC ethernet driver
-#on boot
-#    insmod /vendor/lib/modules/emac_dwc_eqos.ko
+on boot
+    insmod /vendor/lib/modules/emac_dwc_eqos.ko
