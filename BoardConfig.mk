@@ -169,7 +169,7 @@ USE_SENSOR_MULTI_HAL := false
 ADD_RADIO_FILES := true
 
 #Generate DTBO image
-#BOARD_KERNEL_SEPARATED_DTBO := true
+BOARD_KERNEL_SEPARATED_DTBO := true
 
 #Enable LM
 TARGET_USES_LM := true
