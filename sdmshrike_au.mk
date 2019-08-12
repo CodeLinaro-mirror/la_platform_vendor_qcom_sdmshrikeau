@@ -13,6 +13,8 @@ TARGET_USES_AOSP_FOR_WLAN := false
 ENABLE_HYP := false
 ENABLE_CAR_POWER_MANAGER := true
 BOARD_HAS_QCOM_WLAN := false
+ENABLE_STRONGBOX_KM := false
+TARGET_SUPPORT_SEC := true
 
 TARGET_DEFINES_DALVIK_HEAP := true
 $(call inherit-product, device/qcom/common/common64.mk)
@@ -22,7 +24,9 @@ PRODUCT_PROPERTY_OVERRIDES  += \
 	dalvik.vm.heapsize=512m \
 	dalvik.vm.heaptargetutilization=0.75 \
 	dalvik.vm.heapminfree=512k \
-	dalvik.vm.heapmaxfree=8m
+	dalvik.vm.heapmaxfree=8m \
+        vendor.gatekeeper.disable_spu = true
+
 $(call inherit-product, packages/services/Car/car_product/build/car.mk)
 
 PRODUCT_NAME := sdmshrike_au
@@ -198,7 +202,7 @@ PRODUCT_FULL_TREBLE_OVERRIDE := true
 PRODUCT_VENDOR_MOVE_ENABLED := true
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE := true
 
-KMGK_USE_QTI_SERVICE := true
+KMGK_USE_QTI_SERVICE := false
 
 #Enable KEYMASTER 4.0
 ENABLE_KM_4_0 := true
