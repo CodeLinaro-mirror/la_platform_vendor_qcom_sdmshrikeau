@@ -12,7 +12,7 @@ TARGET_USES_QTIC_EXTENSION := false
 TARGET_USES_AOSP_FOR_WLAN := false
 ENABLE_HYP := false
 ENABLE_CAR_POWER_MANAGER := true
-BOARD_HAS_QCOM_WLAN := false
+BOARD_HAS_QCOM_WLAN := true
 
 TARGET_DEFINES_DALVIK_HEAP := true
 $(call inherit-product, device/qcom/common/common64.mk)
@@ -214,8 +214,8 @@ ENABLE_VENDOR_RIL_SERVICE := true
 # wlan specific
 #----------------------------------------------------------------------
 # Multiple chips
-#TARGET_WLAN_CHIP := qca6174 qca6390
-#include device/qcom/wlan/msmnile_au/wlan.mk
+TARGET_WLAN_CHIP := qca6174 qca6390
+include device/qcom/wlan/sdmshrike_au/wlan.mk
 
 # CAN utils
 PRODUCT_PACKAGES += candump \
