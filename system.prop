@@ -190,3 +190,6 @@ vendor.camera.aux.packagelist=org.codeaurora.snapcam
 
 #Display mirroring
 vendor.display.builtin_mirroring=true
+
+# Enable car power manager for LPM(LowPowerMode)
+persist.car.lpm=true
