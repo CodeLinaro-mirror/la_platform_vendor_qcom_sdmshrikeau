@@ -127,8 +127,8 @@ on property:init.svc.surfaceflinger=running
     setprop vendor.usb.rmnet.inst.name "rmnet"
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.controller a600000.dwc3
-    setprop persist.vendor.usb.config adb
-    setprop sys.usb.config adb
+    setprop persist.vendor.usb.config diag,adb
+    setprop sys.usb.config diag,adb
     setprop sys.usb.configfs 1
 
 on boot && property:persist.vendor.usb.controller.default=*
@@ -138,17 +138,17 @@ on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
 #Load WLAN driver
-#    start wlan_multiko
+    start wlan_multiko
 
-#on property:ro.vendor.wlan.chip=*
-#    insmod /vendor/lib/modules/qca_cld3_${ro.vendor.wlan.chip}.ko
-#    setprop wlan.driver.status "ok"
+on property:ro.vendor.wlan.chip=*
+    insmod /vendor/lib/modules/qca_cld3_${ro.vendor.wlan.chip}.ko
+    setprop wlan.driver.status "ok"
 
-#service wlan_multiko /vendor/bin/init.qcom.wlan.sh
-#    user root
-#    group root
-#    disabled
-#    oneshot
+service wlan_multiko /vendor/bin/init.qcom.wlan.sh
+    user root
+    group root
+    disabled
+    oneshot
 
 #pd-mapper
 service vendor.pd_mapper /vendor/bin/pd-mapper
@@ -210,11 +210,6 @@ service vendor.thermal-engine /vendor/bin/thermal-engine
 service vendor.adsprpcd /vendor/bin/adsprpcd
    class main
    user root
-   group media
-
-service vendor.adsprpcd_audiopd /vendor/bin/adsprpcd audiopd
-   class main
-   user media
    group media
 
 service vendor.cdsprpcd /vendor/bin/cdsprpcd
@@ -311,5 +306,5 @@ service smcinvoked /system/bin/smcinvoked
     group system
 
 #Start EMAC ethernet driver
-#on boot
-#    insmod /vendor/lib/modules/emac_dwc_eqos.ko
+on boot
+    insmod /vendor/lib/modules/emac_dwc_eqos.ko
