@@ -102,9 +102,9 @@ include device/qcom/common/generate_extra_images.mk
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
-ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
-include device/qcom/wlan/sdmshrike_au/AndroidBoardWlan.mk
-endif
+#ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
+#include device/qcom/wlan/sdmshrike_au/AndroidBoardWlan.mk
+#endif
 #----------------------------------------------------------------------
 # override default make with prebuilt make path (if any)
 #----------------------------------------------------------------------
