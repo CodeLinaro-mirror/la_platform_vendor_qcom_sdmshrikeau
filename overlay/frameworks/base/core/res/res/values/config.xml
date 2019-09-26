@@ -42,4 +42,7 @@
 
    <!-- Boolean indicating whether single radio chain scan results are to be used for network selection -->
    <bool translatable="false" name="config_wifi_framework_use_single_radio_chain_scan_results_network_selection">true</bool>
+
+   <!-- Whether to enable KeyguardService or not -->
+   <bool name="config_enableKeyguardService">false</bool>
 </resources>
