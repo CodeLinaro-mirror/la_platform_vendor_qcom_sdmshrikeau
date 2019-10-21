@@ -220,8 +220,10 @@ ENABLE_VENDOR_RIL_SERVICE := true
 # wlan specific
 #----------------------------------------------------------------------
 # Multiple chips
-#TARGET_WLAN_CHIP := qca6174 qca6390 qcn7605
-#include device/qcom/wlan/sdmshrike_au/wlan.mk
+ifeq ($(strip $(BOARD_HAS_QCOM_WLAN)),true)
+TARGET_WLAN_CHIP := qca6174 qca6390 qcn7605
+include device/qcom/wlan/sdmshrike_au/wlan.mk
+endif
 
 # CAN utils
 PRODUCT_PACKAGES += candump \
