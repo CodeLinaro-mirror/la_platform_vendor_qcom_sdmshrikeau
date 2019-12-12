@@ -127,8 +127,6 @@ on property:init.svc.surfaceflinger=running
     setprop vendor.usb.rmnet.inst.name "rmnet"
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.controller a600000.dwc3
-    setprop persist.vendor.usb.config adb
-    setprop sys.usb.config adb
     setprop sys.usb.configfs 1
 
 on boot && property:persist.vendor.usb.controller.default=*
