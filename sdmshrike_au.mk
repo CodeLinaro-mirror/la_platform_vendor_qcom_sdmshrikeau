@@ -19,6 +19,8 @@ BOARD_VENDOR_QCOM_LOC_PDK_FEATURE_SET := false
 TARGET_ENABLE_QC_AV_ENHANCEMENTS := false
 TARGET_USES_AOSP_FOR_WLAN := true
 ENABLE_CAR_POWER_MANAGER := true
+ENABLE_MODEM_DATA := true
+TARGET_USES_GAS := true
 
 TARGET_DEFINES_DALVIK_HEAP := true
 $(call inherit-product, device/qcom/common/common64.mk)
@@ -119,6 +121,11 @@ AUDIO_DLKM += audio_native.ko
 AUDIO_DLKM += audio_machine_msmnile.ko
 PRODUCT_PACKAGES += $(AUDIO_DLKM)
 
+# HS-I2S DLKM
+PRODUCT_PACKAGES += hsi2s.ko
+# HS-I2S test app
+PRODUCT_PACKAGES += hsi2s_test
+
 PRODUCT_PACKAGES += fs_config_files
 
 #A/B related packages
@@ -140,6 +147,9 @@ PRODUCT_PACKAGES_DEBUG += bootctl
 PRODUCT_PACKAGES += \
     libhealthd.msm
 
+# MTMD enablement
+PRODUCT_COPY_FILES += \
+    device/qcom/sdmshrike_au/input-port-associations.xml:$(TARGET_COPY_OUT_VENDOR)/etc/input-port-associations.xml
 
 
 DEVICE_MANIFEST_FILE := device/qcom/sdmshrike_au/manifest.xml

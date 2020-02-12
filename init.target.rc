@@ -72,9 +72,6 @@ on post-fs-data
     mkdir /data/vendor/tloc 0700 system drmrpc
     mkdir /data/vendor/nnhal 0700 system system
 
-    #Create folder for ais_server
-    mkdir /dev/socket/camera 0770 system camera
-
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
 on boot
@@ -128,8 +125,6 @@ on property:init.svc.surfaceflinger=running
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.qdss.inst.name "qdss"
     setprop vendor.usb.controller a600000.dwc3
-    setprop persist.vendor.usb.config diag,adb
-    setprop sys.usb.config diag,adb
     setprop sys.usb.configfs 1
 
 on boot && property:persist.vendor.usb.controller.default=*
@@ -274,17 +269,6 @@ service vendor.ims_rtp_daemon /vendor/bin/ims_rtp_daemon
 on property:vendor.ims.DATA_DAEMON_STATUS=1
     restart vendor.ims_rtp_daemon
 
-#start AIS server as daemon
-on property:sys.boot_completed=1
-start vendor.ais_server
-
-#declaring AIS service to be started after boot complete
-service vendor.ais_server /vendor/bin/ais_server
-    class late_start
-    user system
-    group camera input graphics
-    disabled
-
 service vendor.energy-awareness /vendor/bin/energy-awareness
     class main
     user system
@@ -309,3 +293,11 @@ service smcinvoked /system/bin/smcinvoked
 #Start EMAC ethernet driver
 on boot
     insmod /vendor/lib/modules/emac_dwc_eqos.ko
+
+service carpowerd /vendor/bin/car_power_daemon
+    user root
+    group root system inet
+    disabled
+
+on property:sys.boot_completed=1
+    start carpowerd
