@@ -65,9 +65,9 @@ on post-fs
     start vendor.spdaemon
     start vendor.sec_nvm
     #Create folder for ais_server
-    mkdir /dev/socket/camera 0770 system camera
+    #mkdir /dev/socket/camera 0770 system camera
     #start AIS server as daemon
-    start ais_server
+    #start ais_server
     #start vendor.qcarcam_edrm_rvc
 
 service ais_server /system/vendor/bin/ais_server
