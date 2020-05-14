@@ -32,6 +32,16 @@ on early-init
     write /proc/sys/kernel/sched_boost 1
     symlink /data/tombstones /tombstones
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
+    mkdir /dev/socket/camera 0770 system camera
+    start ais_server
+
+service ais_server /system/vendor/bin/ais_server
+    class core
+    user system
+    group camera input graphics
+    disabled
+    onrestart restart evs_driver
+    onrestart restart qcarcam_hal
 
 on init
     write /dev/stune/foreground/schedtune.sched_boost_no_override 1
@@ -46,11 +56,14 @@ on init
     symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
 
 on fs
-    mount_all /vendor/etc/fstab.qcom
+    mount_all /vendor/etc/fstab.qcom --early
     chown root system /mnt/vendor/persist
     chmod 0771 /mnt/vendor/persist
     restorecon_recursive /mnt/vendor/persist
     mkdir /mnt/vendor/persist/data 0700 system system
+
+on late-fs
+    mount_all /vendor/etc/fstab.qcom --late
 
 on post-fs
     # set RLIMIT_MEMLOCK to 64MB
@@ -71,9 +84,6 @@ on post-fs-data
     mkdir /data/vendor/hbtp 0750 system system
     mkdir /data/vendor/tloc 0700 system drmrpc
     mkdir /data/vendor/nnhal 0700 system system
-
-    #Create folder for ais_server
-    mkdir /data/vendor/camera 0770 system camera
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
@@ -126,10 +136,8 @@ on property:init.svc.surfaceflinger=running
     setprop vendor.usb.rmnet.func.name "gsi"
     setprop vendor.usb.rmnet.inst.name "rmnet"
     setprop vendor.usb.dpl.inst.name "dpl"
+    setprop vendor.usb.qdss.inst.name "qdss"
     setprop vendor.usb.controller a600000.dwc3
-    setprop persist.vendor.usb.config adb
-    setprop sys.usb.config adb
-    setprop sys.usb.configfs 1
 
 on boot && property:persist.vendor.usb.controller.default=*
     setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
@@ -138,17 +146,17 @@ on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
 #Load WLAN driver
-#    start wlan_multiko
+    start wlan_multiko
 
-#on property:ro.vendor.wlan.chip=*
-#    insmod /vendor/lib/modules/qca_cld3_${ro.vendor.wlan.chip}.ko
-#    setprop wlan.driver.status "ok"
+on property:ro.vendor.wlan.chip=*
+    insmod /vendor/lib/modules/qca_cld3_${ro.vendor.wlan.chip}.ko
+    setprop wlan.driver.status "ok"
 
-#service wlan_multiko /vendor/bin/init.qcom.wlan.sh
-#    user root
-#    group root
-#    disabled
-#    oneshot
+service wlan_multiko /vendor/bin/init.qcom.wlan.sh
+    user root
+    group root
+    disabled
+    oneshot
 
 #pd-mapper
 service vendor.pd_mapper /vendor/bin/pd-mapper
@@ -212,11 +220,6 @@ service vendor.adsprpcd /vendor/bin/adsprpcd
    user root
    group media
 
-service vendor.adsprpcd_audiopd /vendor/bin/adsprpcd audiopd
-   class main
-   user media
-   group media
-
 service vendor.cdsprpcd /vendor/bin/cdsprpcd
    class main
    user system
@@ -272,17 +275,6 @@ service vendor.ims_rtp_daemon /vendor/bin/ims_rtp_daemon
 on property:vendor.ims.DATA_DAEMON_STATUS=1
     restart vendor.ims_rtp_daemon
 
-#start AIS server as daemon
-#on property:sys.boot_completed=1
-#start vendor.ais_server
-
-#declaring AIS service to be started after boot complete
-#service vendor.ais_server /vendor/bin/ais_server
-#    class late_start
-#    user system
-#    group camera input graphics
-#    disabled
-
 service vendor.energy-awareness /vendor/bin/energy-awareness
     class main
     user system
@@ -305,5 +297,13 @@ service smcinvoked /system/bin/smcinvoked
     group system
 
 #Start EMAC ethernet driver
-#on boot
-#    insmod /vendor/lib/modules/emac_dwc_eqos.ko
+on boot
+    insmod /vendor/lib/modules/emac_dwc_eqos.ko
+
+service carpowerd /vendor/bin/car_power_daemon
+    user root
+    group root system inet
+    disabled
+
+on property:sys.boot_completed=1
+    start carpowerd
