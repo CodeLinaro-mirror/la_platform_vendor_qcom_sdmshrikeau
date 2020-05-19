@@ -32,6 +32,29 @@ on early-init
     write /proc/sys/kernel/sched_boost 1
     symlink /data/tombstones /tombstones
     write /sys/kernel/debug/bootkpi/kpi_values "M - INITRC Userspace Start"
+    #Create folder for ais_server
+    mkdir /dev/socket/camera 0770 system camera
+    #start AIS server as daemon
+    start ais_server
+    #start vendor.qcarcam_edrm_rvc
+
+service ais_server /system/vendor/bin/ais_server
+    class core
+    user system
+    group camera input graphics
+    disabled
+    onrestart restart evs_driver
+    onrestart restart qcarcam_hal
+
+service vendor.qcarcam_edrm_rvc /vendor/bin/qcarcam_edrm_rvc
+    class core
+    user system
+    group camera input graphics
+    oneshot
+    disabled
+
+#on property:sys.boot_completed=1
+    #stop vendor.qcarcam_edrm_rvc
 
 on init
     start vendor.pd_mapper
@@ -67,29 +90,6 @@ on post-fs
     write /dev/ipa 1
     start vendor.spdaemon
     start vendor.sec_nvm
-    #Create folder for ais_server
-    #mkdir /dev/socket/camera 0770 system camera
-    #start AIS server as daemon
-    #start ais_server
-    #start vendor.qcarcam_edrm_rvc
-
-service ais_server /system/vendor/bin/ais_server
-    class core
-    user system
-    group camera input graphics
-    disabled
-    onrestart restart evs_driver
-    onrestart restart qcarcam_hal
-
-service vendor.qcarcam_edrm_rvc /vendor/bin/qcarcam_edrm_rvc
-    class core
-    user system
-    group camera input graphics
-    oneshot
-    disabled
-
-#on property:sys.boot_completed=1
-    #stop vendor.qcarcam_edrm_rvc
 
 on post-fs-data
     mkdir /vendor/data/tombstones 0771 system system
