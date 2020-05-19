@@ -29,6 +29,8 @@ TARGET_NO_KERNEL := false
 
 TARGET_USES_IOPHAL := true
 
+TARGET_SEPOLICY_DIR := msmnile
+
 BUILD_BROKEN_DUP_RULES := true
 
 -include $(QCPATH)/common/sdmshrike_au/BoardConfigVendor.mk
@@ -252,3 +254,4 @@ BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
 -include vendor/qcom/defs/board-defs/system/*.mk
 -include vendor/qcom/defs/board-defs/vendor/*.mk
 #################################################################################
+include device/qcom/sepolicy/SEPolicy.mk
