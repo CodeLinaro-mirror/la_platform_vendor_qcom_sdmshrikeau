@@ -307,3 +307,6 @@ service carpowerd /vendor/bin/car_power_daemon
 
 on property:sys.boot_completed=1
     start carpowerd
+
+on property:sys.boot_completed=1
+    mount vfat /dev/block/bootdevice/by-name/logfs /sys/kernel/debug/bookpi/bootloader_log
